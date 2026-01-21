@@ -1,0 +1,7 @@
+{
+  "name": "Antonio AI - Digital Twin",
+  "description": "An AI-powered digital twin of Antonio Nieto-Rodriguez, world-renowned expert in Project Management and Strategy Implementation, focused on lead generation and thought leadership.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
