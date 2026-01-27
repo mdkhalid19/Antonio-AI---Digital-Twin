@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { GoogleGenAI, Modality, LiveServerMessage } from '@google/genai';
 import { createBlob, decode, decodeAudioData } from '../services/geminiService';
-import { SYSTEM_INSTRUCTION, KNOWLEDGE_SOURCES } from '../constants';
+import { SYSTEM_INSTRUCTION } from '../constants';
 
 interface VoiceInterfaceProps {
   onLeadRequest: () => void;
@@ -125,25 +125,24 @@ const VoiceInterface: React.FC<VoiceInterfaceProps> = ({ onLeadRequest, isOverla
   };
 
   return (
-    <div className={`relative flex flex-col items-center justify-center w-full max-w-4xl mx-auto bg-[#0e0e0e]/90 backdrop-blur-3xl rounded-[3rem] border border-[#c5a059]/20 overflow-hidden shadow-[0_0_100px_rgba(197,160,89,0.05)] transition-all duration-1000 ${isOverlay ? 'h-[680px]' : 'min-h-[580px]'}`}>
+    <div className={`relative flex flex-col items-center justify-center w-full max-w-4xl mx-auto bg-white rounded-[3rem] border border-zinc-100 overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.05)] transition-all duration-1000 ${isOverlay ? 'h-[720px]' : 'min-h-[600px]'}`}>
       
       {/* Dynamic Status Header */}
-      <div className="absolute top-8 flex items-center gap-4 px-6 py-2 bg-white/5 rounded-full border border-white/5 animate-in slide-in-from-top duration-700">
-        <div className={`w-2 h-2 rounded-full ${isActive ? 'bg-[#c5a059] shadow-[0_0_10px_#c5a059]' : 'bg-zinc-800'}`} />
+      <div className="absolute top-10 flex items-center gap-4 px-6 py-2 bg-zinc-50 rounded-full border border-zinc-100">
+        <div className={`w-2 h-2 rounded-full ${isActive ? 'bg-[#c5a059] shadow-[0_0_8px_#c5a059]' : 'bg-zinc-200'}`} />
         <span className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400">
-          {isSearching ? 'Deep Scanning Trends...' : 'Strategic Advisor Active'}
+          {isSearching ? 'Deep Scanning Trends...' : 'AI Strategic Presence'}
         </span>
       </div>
 
-      <div className="relative z-10 flex flex-col items-center gap-12 text-center p-10 w-full">
-        {/* The Core Visualization */}
+      <div className="relative z-10 flex flex-col items-center gap-14 text-center p-12 w-full">
         <div className="relative group">
-          {/* Breathing Aura Layers */}
+          {/* Subtle Presence Aura */}
           <div className={`absolute -inset-10 rounded-full bg-[#c5a059]/5 blur-3xl transition-all duration-1000 ${
             status === 'speaking' ? 'opacity-100 scale-125' : 'opacity-0 scale-100'
           }`} />
           
-          <div className={`w-60 h-60 rounded-full flex items-center justify-center transition-all duration-1000 transform ${
+          <div className={`w-64 h-64 rounded-full flex items-center justify-center transition-all duration-1000 transform ${
             isActive ? 'scale-105' : 'scale-100'
           }`}>
             {/* Thinking / Processing Ring */}
@@ -152,44 +151,41 @@ const VoiceInterface: React.FC<VoiceInterfaceProps> = ({ onLeadRequest, isOverla
             }`} />
             <div className={`absolute inset-0 rounded-full border transition-all duration-700 ${
               status === 'thinking' ? 'border-[#c5a059] rotate-180 animate-spin border-dashed' : 
-              status === 'listening' ? 'border-white/10 animate-pulse' : 'border-white/5'
+              status === 'listening' ? 'border-zinc-200 animate-pulse' : 'border-zinc-100'
             }`} />
             
-            {/* The Monogram Core */}
-            <div className={`w-44 h-44 rounded-full bg-[#0e0e0e] border-2 flex items-center justify-center overflow-hidden shadow-2xl transition-all duration-700 z-10 ${
-              status === 'speaking' ? 'border-[#c5a059] shadow-[#c5a059]/20' : 'border-white/10'
+            {/* The Brand Monogram Core */}
+            <div className={`w-48 h-48 rounded-full bg-white border-2 flex items-center justify-center overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] transition-all duration-700 z-10 ${
+              status === 'speaking' ? 'border-[#c5a059]' : 'border-zinc-100'
             }`}>
                <span className={`text-8xl font-serif font-black transition-all duration-700 ${
-                 status === 'speaking' ? 'text-[#c5a059] scale-110' : 'text-zinc-800'
+                 status === 'speaking' ? 'text-[#c5a059] scale-110' : 'text-zinc-200'
                }`}>A</span>
             </div>
           </div>
 
-          {/* Status Badge */}
-          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 px-6 py-2 bg-black rounded-full border border-[#c5a059]/40 shadow-[0_10px_30px_rgba(0,0,0,0.5)] whitespace-nowrap">
-             <span className="text-[11px] font-black uppercase tracking-[0.5em] text-[#c5a059]">
-               {isConnecting ? 'Synchronizing Intelligence' : 
-                status === 'thinking' ? 'Synthesizing Wisdom' :
-                status === 'speaking' ? 'Antonio is Speaking' : 
-                isActive ? 'Presence Detected' : 'Offline'}
+          <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-8 py-3 bg-white rounded-full border border-zinc-100 shadow-[0_10px_40px_rgba(0,0,0,0.05)] whitespace-nowrap">
+             <span className="text-[11px] font-black uppercase tracking-[0.5em] text-zinc-400">
+               {isConnecting ? 'Establishing Link' : 
+                status === 'thinking' ? 'Synthesizing...' :
+                status === 'speaking' ? 'Antonio Nieto-Rodriguez' : 
+                isActive ? 'Live Consultation' : 'Voice Link Ready'}
              </span>
           </div>
         </div>
 
-        {/* Messaging Area */}
         <div className="space-y-6 max-w-lg transition-all duration-500">
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-white tracking-tight leading-tight">
-            Antonio's <span className="text-[#c5a059] italic">Digital Presence</span>
+          <h2 className="text-5xl font-serif font-bold text-zinc-900 tracking-tight leading-tight">
+            Consult the <span className="text-[#c5a059] italic text-6xl">Twin.</span>
           </h2>
-          <p className="text-zinc-500 text-xs leading-relaxed italic font-light tracking-widest px-8 opacity-80 uppercase">
-            A profound exploration of the Transformation Age and the future of strategy execution.
+          <p className="text-zinc-400 text-[10px] leading-relaxed italic font-black tracking-[0.5em] px-8 uppercase opacity-60">
+            Advanced Strategy Synthesis Interface
           </p>
         </div>
 
-        {/* Real-time Transcription Display */}
-        <div className="h-24 w-full flex flex-col items-center justify-center px-12">
+        <div className="h-28 w-full flex flex-col items-center justify-center px-12">
           {transcription && (
-            <p className="text-zinc-400 text-lg font-light italic animate-in fade-in max-w-xl leading-relaxed">
+            <p className="text-zinc-500 text-xl font-light italic animate-in fade-in max-w-xl leading-relaxed">
               &ldquo; {transcription} &rdquo;
             </p>
           )}
@@ -200,40 +196,38 @@ const VoiceInterface: React.FC<VoiceInterfaceProps> = ({ onLeadRequest, isOverla
                   <div key={i} className="w-2 h-2 bg-[#c5a059] rounded-full animate-bounce" style={{ animationDelay: `${i * 0.2}s` }} />
                 ))}
               </div>
-              <p className="text-[#c5a059] text-[10px] font-black uppercase tracking-[0.6em] animate-pulse">
-                Accessing Global Strategic Archives
+              <p className="text-zinc-400 text-[10px] font-black uppercase tracking-[0.6em]">
+                Antonio is thinking...
               </p>
             </div>
           )}
         </div>
 
-        {/* Controls */}
-        <div className="flex gap-10 items-center pt-6">
+        <div className="flex gap-10 items-center pt-8">
           {!isActive ? (
             <button
               onClick={connect}
               disabled={isConnecting}
-              className="px-16 py-6 bg-[#c5a059] text-black font-black text-xs uppercase tracking-[0.5em] rounded-full hover:bg-white hover:scale-105 active:scale-95 transition-all duration-500 shadow-[0_20px_50px_rgba(197,160,89,0.2)] disabled:opacity-50"
+              className="px-20 py-6 bg-[#c5a059] text-white font-black text-xs uppercase tracking-[0.5em] rounded-full hover:bg-zinc-900 hover:scale-105 active:scale-95 transition-all duration-500 shadow-xl shadow-[#c5a059]/10"
             >
-              {isConnecting ? 'Linking Intelligence...' : 'Initiate Session'}
+              {isConnecting ? 'Linking...' : 'Begin Voice Session'}
             </button>
           ) : (
             <button
               onClick={disconnect}
-              className="px-12 py-4 bg-white/5 text-zinc-500 font-black text-xs uppercase tracking-[0.5em] rounded-full border border-white/5 hover:text-white hover:bg-white/10 transition-all duration-500"
+              className="px-14 py-4 bg-zinc-50 text-zinc-400 font-black text-xs uppercase tracking-[0.5em] rounded-full border border-zinc-100 hover:text-red-500 hover:bg-zinc-100 transition-all duration-500"
             >
-              End Consultation
+              End Session
             </button>
           )}
         </div>
       </div>
       
-      {/* Decorative Search Grounding Footer */}
       {isActive && (
-        <div className="absolute bottom-10 flex items-center gap-4 opacity-30 hover:opacity-100 transition-opacity duration-1000 cursor-default">
-           <div className="w-10 h-px bg-gradient-to-r from-transparent to-[#c5a059]" />
-           <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#c5a059]">Dynamic Insight Loop: Active</span>
-           <div className="w-10 h-px bg-gradient-to-l from-transparent to-[#c5a059]" />
+        <div className="absolute bottom-12 flex items-center gap-4 opacity-30 hover:opacity-100 transition-opacity duration-1000 cursor-default">
+           <div className="w-12 h-[1px] bg-zinc-200" />
+           <span className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400">Knowledge Loop Active</span>
+           <div className="w-12 h-[1px] bg-zinc-200" />
         </div>
       )}
     </div>

@@ -80,10 +80,10 @@ export const generateAntonioResponse = async (prompt: string, history: any[]) =>
 export const generateAntonioSpeech = async (text: string) => {
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   
-  // Adding a slight prosody instruction to the TTS request to steer the character
+  // Refined prompt to push for slightly faster, deeper, and more impactful speech
   const response = await ai.models.generateContent({
     model: "gemini-2.5-flash-preview-tts",
-    contents: [{ parts: [{ text: `Speak as Antonio Nieto-Rodriguez, with a warm European lilt and measured pace: ${text}` }] }],
+    contents: [{ parts: [{ text: `Speak as Antonio Nieto-Rodriguez. Use a deep, resonant voice with a warm European lilt. Speak with momentum and slightly faster energy, focusing on inspiring the listener: ${text}` }] }],
     config: {
       responseModalities: [Modality.AUDIO],
       speechConfig: {
